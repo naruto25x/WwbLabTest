@@ -1,0 +1,59 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1>{{title}}</h1>
+  <a class="btn btn-outline-secondary" href="/products">Back to list</a>
+</div>
+
+<form method="POST" action="{{formAction}}" novalidate>
+  <div class="mb-3">
+    <label class="form-label" for="product_name">Product Name</label>
+    <input type="text" class="form-control {{#if errors.product_name}}is-invalid{{/if}}"
+           id="product_name" name="product_name" value="{{product.product_name}}">
+    {{#if errors.product_name}}<div class="invalid-feedback">{{errors.product_name}}</div>{{/if}}
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="product_code">Product Code</label>
+    <input type="text" class="form-control {{#if errors.product_code}}is-invalid{{/if}}"
+           id="product_code" name="product_code" value="{{product.product_code}}">
+    {{#if errors.product_code}}<div class="invalid-feedback">{{errors.product_code}}</div>{{/if}}
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="category">Category</label>
+    <input type="text" class="form-control {{#if errors.category}}is-invalid{{/if}}"
+           id="category" name="category" value="{{product.category}}">
+    {{#if errors.category}}<div class="invalid-feedback">{{errors.category}}</div>{{/if}}
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label" for="description">Description</label>
+    <textarea class="form-control {{#if errors.description}}is-invalid{{/if}}"
+              id="description" name="description" rows="3">{{product.description}}</textarea>
+    {{#if errors.description}}<div class="invalid-feedback">{{errors.description}}</div>{{/if}}
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-3">
+      <label class="form-label" for="price">Price</label>
+      <input type="text" class="form-control {{#if errors.price}}is-invalid{{/if}}"
+             id="price" name="price" value="{{product.price}}">
+      {{#if errors.price}}<div class="invalid-feedback">{{errors.price}}</div>{{/if}}
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <label class="form-label" for="stock_quantity">Stock Quantity</label>
+      <input type="text" class="form-control {{#if errors.stock_quantity}}is-invalid{{/if}}"
+             id="stock_quantity" name="stock_quantity" value="{{product.stock_quantity}}">
+      {{#if errors.stock_quantity}}<div class="invalid-feedback">{{errors.stock_quantity}}</div>{{/if}}
+    </div>
+
+    <div class="col-md-4 mb-3">
+      <label class="form-label" for="manufacture_year">Manufacture Year</label>
+      <input type="text" class="form-control {{#if errors.manufacture_year}}is-invalid{{/if}}"
+             id="manufacture_year" name="manufacture_year" value="{{product.manufacture_year}}">
+      {{#if errors.manufacture_year}}<div class="invalid-feedback">{{errors.manufacture_year}}</div>{{/if}}
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-primary">{{#if isEdit}}Update{{else}}Add{{/if}} Product</button>
+</form>
