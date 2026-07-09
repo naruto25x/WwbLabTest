@@ -1,0 +1,8 @@
+<div class="p-5 mb-4 bg-light rounded-3">
+  <h1 class="display-5 fw-bold">Welcome to WebLab</h1>
+  <p class="col-md-8 fs-4">Express + Handlebars + MySQL application.</p>
+  {{#if productCount}}
+  <p>There are currently <strong>{{productCount}}</strong> products in the database.</p>
+  {{/if}}
+  <a class="btn btn-primary btn-lg" href="/products">View Products</a>
+</div>
